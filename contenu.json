@@ -1,0 +1,345 @@
+{
+ "titre": "Dimanche 13/12 : un jour, sept courts",
+ "chapo": "Tout est déjà prêt dans ta matière. Tu choisis tes 7 (ou moins), tu écris tes mots, tu tournes. Aucun texte écrit à ta place ici.",
+ "meta": "Semaine de reprise · 13 → 20/12",
+ "img": "img/",
+ "chapitres": [
+  {
+   "titre": "La journée",
+   "accroche": "Converse le matin, tes courts l'après-midi.",
+   "etapes": [
+    {
+     "titre": "9 h · tes mots",
+     "texte": "Tu écris les 7 courts choisis, au carnet. Une phrase de verdict par court."
+    },
+    {
+     "titre": "10 h · JD × Converse",
+     "texte": "Reel, carrousel de 10, 4 stories. Lumière du jour pour les photos. Produits attendus à Paris le 12/12."
+    },
+    {
+     "titre": "14 h · les 7 courts",
+     "texte": "Téléphone, pièce en main. 1 prise propre + 1 intro de rechange par court."
+    },
+    {
+     "titre": "18 h · rushs posés",
+     "texte": "Je coupe, sous-titre et te montre les aperçus. Rien ne part sans ton clic."
+    }
+   ],
+   "paras": [
+    "Promesse : 1 court public par jour du 14 au 20/12. Si tu en tournes 4, c'est 4. Pas de rattrapage, pas de rafale."
+   ]
+  },
+  {
+   "titre": "Série 1 · Il faut le dire",
+   "accroche": "Une pièce, son prix, ton verdict.",
+   "cartes": [
+    {
+     "titre": "Court 1 · La Timberland 3-Eye",
+     "photo": {
+      "src": "bateau.jpg",
+      "cap": "3-Eye Lug, 1978"
+     },
+     "lignes": [
+      [
+       "Matière",
+       "Chaussure bateau sur semelle de botte (1978), Paninari de Milan, 200 € chez Timberland France (relevé du 07/12)"
+      ],
+      [
+       "Chemin",
+       "<a href=\"https://damienrsl.github.io/timberland-meconnues/\">timberland-meconnues</a>"
+      ],
+      [
+       "En main",
+       "une 3-Eye"
+      ]
+     ]
+    },
+    {
+     "titre": "Court 2 · L'Euro Hiker",
+     "photo": {
+      "src": "hiker.jpg",
+      "cap": "Euro Hiker, 1988"
+     },
+     "lignes": [
+      [
+       "Matière",
+       "Pensée pour l'Europe, adoptée à New York ; 558 g contre 865 g pour la jaune ; relancée au Japon en 2023"
+      ],
+      [
+       "Chemin",
+       "<a href=\"https://damienrsl.github.io/timberland-meconnues/\">timberland-meconnues</a>"
+      ],
+      [
+       "En main",
+       "une Euro Hiker"
+      ]
+     ]
+    }
+   ],
+   "paras": [
+    "Preuve chez toi : Adidas Japan, « la paire que personne ne calcule », 23 892 vues à 24 h (14/11). Ton « il faut le dire » : 126 k (audit de septembre)."
+   ]
+  },
+  {
+   "titre": "Série 2 · L'hiver sans se ruiner",
+   "accroche": "Le conseil honnête, ce qui marche le mieux chez toi.",
+   "cartes": [
+    {
+     "titre": "Court 3 · Tes mocassins en hiver",
+     "lignes": [
+      [
+       "Matière",
+       "Tes 10 paires choisies (Bass, Dr. Martens, Solovair, A.P.C.…), 105 à 204 €, avec le type de semelle"
+      ],
+      [
+       "Chemin",
+       "App Sélection · <a href=\"http://100.125.157.100:8791/marques/selection/?s=mocassins-10\">mocassins-10</a> (sur ton Tailscale)"
+      ],
+      [
+       "En main",
+       "une paire de mocassins"
+      ]
+     ]
+    },
+    {
+     "titre": "Court 4 · Des sneakers sous la pluie",
+     "photo": {
+      "src": "flaque.jpg",
+      "cap": "La flaque"
+     },
+     "lignes": [
+      [
+       "Matière",
+       "Les portes d'entrée de l'eau, les matières, la semelle, 30 paires classées"
+      ],
+      [
+       "Chemin",
+       "<a href=\"https://damienrsl.github.io/sneakers-pluie-30/\">sneakers-pluie-30</a>"
+      ],
+      [
+       "En main",
+       "une paire qui tient la pluie"
+      ]
+     ]
+    },
+    {
+     "titre": "Court 5 · Le Heattech à 14,90 €",
+     "lignes": [
+      [
+       "Matière",
+       "Fiche n° 28 : T-shirt manches longues 14,90 €, col roulé Extra Chaud. Attention : le « comment ça chauffe » n'est pas vérifié"
+      ],
+      [
+       "Chemin",
+       "~/Documents/relance-vetement/recherche/FICHES-40-PIECES.md (n° 28)"
+      ],
+      [
+       "En main",
+       "un Heattech"
+      ]
+     ]
+    }
+   ],
+   "paras": [
+    "Preuve chez toi : mocassins « retourne-les » 123 059 vues (28/10) ; jean doublé J26-A 11 413 vues et 155 enregistrements ; sous-pull thermique J23-A, 33 enregistrements pour 2 935 vues."
+   ]
+  },
+  {
+   "titre": "Série 3 · Le même vêtement, deux prix",
+   "accroche": "Deux pièces côte à côte : ce que la différence achète.",
+   "cartes": [
+    {
+     "titre": "Court 6 · La polaire",
+     "lignes": [
+      [
+       "Matière",
+       "485 polaires, 145 marques : Synchilla Snap-T 118 €, New Balance Trackside 69 €, Adidas 85 € ; fiche n° 27 (prix juste 90-130 €)"
+      ],
+      [
+       "Chemin",
+       "<a href=\"https://damienrsl.github.io/selections/polaires-hiver/\">polaires-hiver</a> · App Sélection « polaires »"
+      ],
+      [
+       "En main",
+       "2 polaires de prix différents"
+      ]
+     ]
+    },
+    {
+     "titre": "Court 7 · La Carhartt Detroit",
+     "lignes": [
+      [
+       "Matière",
+       "Fiche n° 29 : WIP 199-209 €, OG 259-279 €, version travail 128-139 $ aux US ; toile 12 oz"
+      ],
+      [
+       "Chemin",
+       "~/Documents/relance-vetement/recherche/FICHES-40-PIECES.md (n° 29)"
+      ],
+      [
+       "En main",
+       "une Detroit (ou deux versions)"
+      ]
+     ]
+    }
+   ],
+   "paras": [
+    "Pas encore prouvé chez toi. Ailleurs : Luca Gallaccio, « cachemire 100 € vs 500 € », 104 k. Ton prix Chine vs France : 6 partages, 3,5 fois ta médiane.",
+    "En réserve si une pièce manque : le 501 et ses rivets cachés depuis 1937 (fiche n° 1, sourcée), la Samba OG contre la Classic (fiche n° 22)."
+   ]
+  },
+  {
+   "titre": "Ordre de sortie",
+   "accroche": "Chaussures d'abord, avant le post Converse.",
+   "tableau": {
+    "cols": [
+     "Jour",
+     "Court"
+    ],
+    "rows": [
+     [
+      "Lun 14",
+      "3 · Mocassins en hiver"
+     ],
+     [
+      "Mar 15",
+      "1 · Timberland 3-Eye"
+     ],
+     [
+      "Mer 16",
+      "4 · Sneakers sous la pluie"
+     ],
+     [
+      "Jeu 17",
+      "2 · Euro Hiker (talk Saucony le soir)"
+     ],
+     [
+      "Ven 18",
+      "6 · La polaire"
+     ],
+     [
+      "Sam 19",
+      "5 · Heattech"
+     ],
+     [
+      "Dim 20",
+      "7 · Carhartt Detroit"
+     ]
+    ]
+   },
+   "paras": [
+    "Pourquoi : l'exclusivité Converse dure 14 jours après le post, et on ne sait pas si elle couvre les autres chaussures. Les 4 courts chaussures passent donc avant.",
+    "Les prix datent du Black Friday (25-26/11) : je les relis depuis l'Europe la veille de chaque post."
+   ]
+  },
+  {
+   "titre": "Les collabs",
+   "accroche": "Converse se tourne le même jour. Le reste, à vérifier.",
+   "tableau": {
+    "cols": [
+     "Collab",
+     "État"
+    ],
+    "rows": [
+     [
+      "JD × Converse",
+      "Signée, 6 500 € HT. 3 livrables : reel, carrousel 10, stories 4. Rien tourné."
+     ],
+     [
+      "Uniqlo fil rouge",
+      "2 contenus de novembre en retard. À vérifier avant le 13/12."
+     ],
+     [
+      "JD × New Balance 1906A",
+      "En production, 2 livrables. À vérifier."
+     ],
+     [
+      "Footshop L'Équipe",
+      "Signée, fiche en double. À vérifier."
+     ]
+    ]
+   },
+   "paras": [
+    "Le tableau vrai des collabs est un autre chantier (n° 3). Ici, seul Converse entre dans ta journée."
+   ]
+  },
+  {
+   "titre": "Ce que j'ai rangé",
+   "accroche": "« Maintenant » ne te propose plus le Black Friday.",
+   "tableau": {
+    "cols": [
+     "Tâche",
+     "Avant",
+     "Maintenant"
+    ],
+    "rows": [
+     [
+      "Court 1 BF : annoncer l'expérience",
+      "23/11 · urgent",
+      "plus tard"
+     ],
+     [
+      "Court 2 BF : chiffre du mardi",
+      "24/11",
+      "plus tard"
+     ],
+     [
+      "Court 3 BF : fausse promo",
+      "25/11",
+      "plus tard"
+     ],
+     [
+      "Court 4 BF : panier témoin",
+      "26/11",
+      "plus tard"
+     ],
+     [
+      "Valider la page BF brouillon",
+      "26/11",
+      "plus tard"
+     ],
+     [
+      "Long BF avec Emilio",
+      "27/11",
+      "plus tard"
+     ],
+     [
+      "Court bilan Cyber Monday",
+      "30/11",
+      "plus tard"
+     ],
+     [
+      "Court 1 BF « demain matin »",
+      "sans date",
+      "plus tard"
+     ],
+     [
+      "Podcast BF 7 min",
+      "sans date",
+      "plus tard"
+     ],
+     [
+      "3 deals BF Footlocker/Citadium",
+      "sans date",
+      "plus tard"
+     ],
+     [
+      "e-Arrival Card Corée",
+      "sans date",
+      "plus tard"
+     ],
+     [
+      "Colis Japon CN138934504JP",
+      "sans date",
+      "15/12"
+     ]
+    ]
+   },
+   "paras": [
+    "Aucune n'est marquée faite. Pour en remettre une : bouton Annuler dans Tokn, ou dis-moi laquelle."
+   ]
+  }
+ ],
+ "credits": [],
+ "fin_html": "Sources : RELANCE.md (23/11), FICHES-40-PIECES.md, RECHERCHE-2026-11-24.md, essais Instagram à 24 h, app Sélection. Photos : Timberland (3-Eye, Euro Hiker) ; flaque : crédits de <a href=\"https://damienrsl.github.io/sneakers-pluie-30/\">sneakers-pluie-30</a>."
+}
