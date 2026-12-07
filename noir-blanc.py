@@ -7,7 +7,7 @@ s = p.read_text()
 s = re.sub(r'<style id="noir-blanc">.*?</style>', "", s, flags=re.S)
 s = re.sub(r'<p class="nb-note">.*?</p>', "", s, flags=re.S)
 GRIS = {"#4f7dff":"#ededef","#2d5bdc":"#ededef","#86a2ff":"#ffffff","rgba(79,125,255,":"rgba(255,255,255,",
-        "rgba(40,95,255,.55)":"rgba(255,255,255,.07)","#0a2290":"#18181b","#040c3d":"#0a0a0b",
+        "rgba(40,95,255,.55)":"rgba(255,255,255,.07)","#0a2290":"#181818","#040c3d":"#0a0a0a","#18181b":"#181818","#0a0a0b":"#0a0a0a",
         "#121316":"#0c0c0c","#16171b":"#121212","#1d1f24":"#171717","#25272d":"#202020","#3a3b41":"#3a3a3a",
         "#c6c8ce":"#d4d4d4","#b0b2b9":"#bdbdbd","#6d7079":"#6e6e6e","#ededef":"#f2f2f2",
         "rgba(18,19,22,":"rgba(12,12,12,","rgba(22,23,27,":"rgba(18,18,18,",
@@ -17,12 +17,13 @@ s = s.replace("pb.style.width=(100*window.scrollY/H)+'%'", "pb.style.transform='
 CSS = r"""<style id="noir-blanc">
 /* Noir et blanc (08/12). Seule couleur gardée : les photos produits, parce que la teinte du cuir ou du nubuck est l'information. */
 body.tokn{--accent:#ededef;--accent-plein:#ededef;--accent-texte:#fff;--accent-doux:rgba(255,255,255,.08);
- --ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 20.6%,1.043 24.5%,1.035 31%,1.007 42.1%,.998 53.3%,1);}
+ --ressort:cubic-bezier(.2,1.3,.3,1);--ressort-l:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 20.6%,1.043 24.5%,1.035 31%,1.007 42.1%,.998 53.3%,1);}
+@supports (transition-timing-function:linear(0,1)){body.tokn{--ressort:var(--ressort-l)}}
 body.tokn ::selection{background:rgba(255,255,255,.28)}
 body.tokn a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px;transition:text-decoration-color .25s}
 body.tokn a:hover{text-decoration-color:#fff}
 /* fond vivant en nuances de gris */
-body.tokn .orbes i{background:radial-gradient(circle closest-side,#000 0 14%,#0a0a0b 30%,#18181b 48%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.03) 75%,rgba(255,255,255,0) 86%)}
+body.tokn .orbes i{background:radial-gradient(circle closest-side,#000 0 14%,#0a0a0a 30%,#181818 48%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.03) 75%,rgba(255,255,255,0) 86%)}
 /* l'élément clé (le bloc « tu choisis tes 7 ») : verre dépoli + aura blanche qui bouge derrière */
 body.g-planche .bl.bleu{position:relative;isolation:isolate;overflow:visible;background:rgba(255,255,255,.07);
  border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
@@ -39,9 +40,16 @@ html,body.tokn{overflow-x:clip}
 body.tokn .lis-progres{width:100%!important;transform:scaleX(0);transform-origin:left}
 body.g-planche .bl.bleu{grid-column:1/-1!important;max-width:760px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 70px rgba(255,255,255,.07)}
 body.g-planche .bl.bleu::before{inset:-16% -6%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 100%)}
-body.tokn .etiquette,body.g-planche section>.etiquette{font-size:14px;color:#d4d4d4}
 body.g-planche p.credits,body.tokn .credits,body.g-planche .nb-note,body.g-planche .fib th{font-size:16px;color:#cfcfcf}
 .g-planche .ph figcaption{font-size:16px}
+body.tokn .etiquette,body.g-planche section>.etiquette{font-size:15px;color:#e5e5e5}
+body.tokn .pied{font-size:16px}
+body.g-planche p,body.g-planche td{overflow-wrap:anywhere}
+body.g-planche .bl.bleu{border-color:rgba(255,255,255,.4)}
+body.g-planche .bl.bleu::before{will-change:transform,opacity}
+body.tokn .lis-progres{will-change:transform}
+@media(max-width:700px){body.tokn .fond-bouton{display:none}
+ body.g-planche .bl.bleu::before{inset:-24% -8%;background:radial-gradient(closest-side,rgba(255,255,255,.65),rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 100%)}}
 @media(max-width:700px){body.g-planche .xxl{font-size:clamp(44px,12vw,80px)}}
 
 @media(prefers-reduced-motion:reduce){body.g-planche .bl.bleu::before{animation:none;opacity:.8}
