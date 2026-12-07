@@ -11,12 +11,12 @@
 :root{color-scheme:dark;
  --police:Poly,system-ui,-apple-system,sans-serif;--large:PolyWide,Poly,system-ui,sans-serif;--police-mono:ui-monospace,"SF Mono",Menlo,monospace;
  /* graphite (v06) */
- --fond:#121316;--panneau:#16171b;--surf:#1d1f24;--surf-2:#25272d;--bord:rgba(255,255,255,.09);--bord-fort:rgba(255,255,255,.22);
- --texte:#ededef;--texte-2:#c6c8ce;--texte-3:#b0b2b9;--plein:#ededef;--plein-t:#121316;
+ --fond:#0c0c0c;--panneau:#121212;--surf:#171717;--surf-2:#202020;--bord:rgba(255,255,255,.09);--bord-fort:rgba(255,255,255,.22);
+ --texte:#f2f2f2;--texte-2:#d4d4d4;--texte-3:#bdbdbd;--plein:#f2f2f2;--plein-t:#0c0c0c;
  /* l'UNIQUE bleu : trait/fond = --accent ; texte sur graphite = --accent-texte (même teinte, plus claire pour la lisibilité) */
- --accent:#4f7dff;--accent-plein:#2d5bdc;--accent-texte:#86a2ff;--accent-doux:rgba(79,125,255,.16);
+ --accent:#f2f2f2;--accent-plein:#f2f2f2;--accent-texte:#ffffff;--accent-doux:rgba(255,255,255,.16);
  /* les 4 espaces en gris (Tokn v06) */
- --esp-perso:#9a9ca3;--esp-contenu:#b9bbc1;--esp-marque:#7d8088;--esp-business:#d4d5d9;--orbe:#6d7079;
+ --esp-perso:#9c9c9c;--esp-contenu:#bbbbbb;--esp-marque:#7e7e7e;--esp-business:#d4d4d4;--orbe:#6e6e6e;
  /* formes */
  --r-s:8px;--r-m:12px;--r-l:16px;--r-xl:20px;--r-pilule:999px;
  /* noms hérités des anciennes pages : tous ramenés au graphite et à l'unique bleu */
@@ -31,7 +31,7 @@ html{font-size:18px;background:var(--fond)}
 body.tokn{margin:0;background:var(--fond);color:var(--texte);font-family:var(--police);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 /* grain FIXE, peint une fois, jamais animé */
 body.tokn::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background-image:var(--bruit);background-size:160px 160px;opacity:var(--grain,.12)}
-body.tokn ::selection{background:rgba(79,125,255,.35)}
+body.tokn ::selection{background:rgba(255,255,255,.35)}
 body.tokn .auras{display:none!important}
 body.tokn h1,body.tokn h2,body.tokn h3{font-family:var(--police);font-weight:600;color:var(--texte)}
 body.tokn h1{font-family:var(--large)}
@@ -99,7 +99,7 @@ body.tokn td b{color:var(--texte)}
 body.tokn .dictee,body.tokn .modele{font-size:1.05rem;line-height:1.6;margin:10px 0 0;padding:18px 20px;border-radius:var(--r-m);background:var(--surf-2);border:1px solid var(--bord);color:var(--texte-2)}
 body.tokn .modele{color:var(--texte)}
 body.tokn .modele small{display:block;font:600 11px var(--police-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--texte-3);margin-bottom:4px}
-body.tokn .dictee mark{background:rgba(79,125,255,.25);color:var(--texte);border-radius:4px;padding:0 3px}
+body.tokn .dictee mark{background:rgba(255,255,255,.25);color:var(--texte);border-radius:4px;padding:0 3px}
 body.tokn .dictee s{color:var(--texte-3);text-decoration-color:rgba(255,255,255,.35)}
 body.tokn .formule{font-family:var(--large);font-size:clamp(22px,2.4vw,34px);line-height:1.35;letter-spacing:-.02em;margin:12px 0 0}
 body.tokn .formule b{color:var(--plein)}
@@ -143,7 +143,7 @@ body.tokn figure img,body.tokn .photo img{display:block;max-width:100%;height:au
 
 /* --- lecture : progression + chapitres (le chapitre actif = plein blanc, comme l'onglet actif de Tokn) --- */
 body.tokn .lis-progres{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--plein)}
-body.tokn .lis-nav{position:sticky;top:12px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:16px 0 8px;border-radius:var(--r-pilule);background:rgba(22,23,27,.96);border:1px solid var(--bord)}
+body.tokn .lis-nav{position:sticky;top:12px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:16px 0 8px;border-radius:var(--r-pilule);background:rgba(18,18,18,.96);border:1px solid var(--bord)}
 body.tokn .lis-nav a{font:600 13px var(--police);color:var(--texte-2);text-decoration:none;padding:7px 13px;border-radius:var(--r-pilule);white-space:nowrap;transition:background .2s,color .2s}
 body.tokn .lis-nav a.on{color:var(--plein-t);background:var(--plein)}
 @media(max-width:700px){body.tokn .lis-nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;border-radius:20px}body.tokn .lis-nav::-webkit-scrollbar{display:none}}
@@ -154,7 +154,7 @@ body.tokn .lis-nav a.on{color:var(--plein-t);background:var(--plein)}
    contenu au-dessus. Garde-fous : bouton « Fond fixe », pause après 3 min d'inactivité ou onglet caché, aucune animation en mouvement réduit. */
 body.tokn .orbes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
 body.tokn .orbes i{position:absolute;display:block;border-radius:50%;width:var(--d);height:var(--d);left:var(--x);top:var(--y);opacity:var(--o,.78);will-change:transform;
- background:radial-gradient(circle closest-side,#000 0 13%,#040c3d 28%,#0a2290 48%,rgba(40,95,255,.55) 62%,rgba(79,125,255,.18) 75%,rgba(79,125,255,0) 86%);
+ background:radial-gradient(circle closest-side,#000 0 13%,#0a0a0b 28%,#18181b 48%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.18) 75%,rgba(255,255,255,0) 86%);
  animation:orbe var(--t,52s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
 body.tokn .orbes i:nth-child(1){--d:min(120vmax,1500px);--x:38vw;--y:-34vh;--t:56s;--dl:-14s;--ax:-9vw;--ay:5vh;--bx:5vw;--by:-4vh}
 body.tokn .orbes i:nth-child(2){--d:min(95vmax,1150px);--x:-28vw;--y:38vh;--t:68s;--dl:-31s;--ax:4vw;--ay:-6vh;--bx:-7vw;--by:5vh}
@@ -180,7 +180,7 @@ body.g-planche p b{color:inherit}
 body.g-planche .ph{margin:0;overflow:hidden;border-radius:var(--r-l);align-self:stretch;min-height:200px}
 body.g-planche .ph img{width:100%;height:100%;object-fit:cover;display:block}
 body.g-planche .ph{position:relative}
-body.g-planche .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(0deg,rgba(18,19,22,.88),rgba(18,19,22,0));font:500 14.5px var(--police);color:#fff}
+body.g-planche .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(0deg,rgba(12,12,12,.88),rgba(12,12,12,0));font:500 14.5px var(--police);color:#fff}
 body.g-planche .bl{border-radius:var(--r-l);padding:clamp(18px,2.4vw,34px)}
 body.g-planche .bl.surf{background:var(--surf);border:1px solid var(--bord)}
 body.g-planche .bl.plein{background:var(--plein);color:var(--plein-t)}
@@ -221,8 +221,8 @@ body.g-planche .ph img{transition:transform .8s ease}
 body.g-planche .ph:hover img{transform:scale(1.04)}
 @media(prefers-reduced-motion:reduce){html.rvp body.g-planche .rv{opacity:1;transform:none;transition:none}}
 body.g-planche .bl.plein.cover{padding:clamp(24px,3.4vw,52px)}
-body.g-planche .bl.plein.cover .xxl{color:#121316;margin-top:14px}
-body.g-planche .bl.plein.cover .etiquette{color:#3a3b41}
+body.g-planche .bl.plein.cover .xxl{color:#0c0c0c;margin-top:14px}
+body.g-planche .bl.plein.cover .etiquette{color:#3a3a3a}
 body.g-planche .bl.bleu .m{font-size:clamp(19px,1.9vw,26px);line-height:1.4;font-weight:500}
 body.g-planche .bigstat{display:flex;align-items:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
 body.g-planche .bigstat .gros5{font-size:clamp(90px,14vw,210px);margin:0}
@@ -231,7 +231,8 @@ body.g-planche .bl.surf table.fib td{font-size:1.12rem;padding:16px 12px}
 body.g-planche .bl.surf table.fib th{font-size:13px}
 body.g-planche .etiquette{font-size:14px}
 
-</style><style id="noir-blanc">
+</style>
+<style id="noir-blanc">
 /* Noir et blanc (08/12). Seule couleur gardée : les photos produits, parce que la teinte du cuir ou du nubuck est l'information. */
 body.tokn{--accent:#ededef;--accent-plein:#ededef;--accent-texte:#fff;--accent-doux:rgba(255,255,255,.08);
  --ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 20.6%,1.043 24.5%,1.035 31%,1.007 42.1%,.998 53.3%,1);}
@@ -242,16 +243,25 @@ body.tokn a:hover{text-decoration-color:#fff}
 body.tokn .orbes i{background:radial-gradient(circle closest-side,#000 0 14%,#0a0a0b 30%,#18181b 48%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.03) 75%,rgba(255,255,255,0) 86%)}
 /* l'élément clé (le bloc « tu choisis tes 7 ») : verre dépoli + aura blanche qui bouge derrière */
 body.g-planche .bl.bleu{position:relative;isolation:isolate;overflow:visible;background:rgba(255,255,255,.07);
- border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff}
+ border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
 body.g-planche .bl.bleu::before{content:"";position:absolute;inset:-28% -18%;z-index:-1;border-radius:50%;pointer-events:none;
  background:radial-gradient(closest-side,rgba(255,255,255,.30),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 100%);
- animation:nb-aura 9s ease-in-out infinite alternate;will-change:transform,opacity}
+ animation:nb-aura 9s ease-in-out infinite alternate}
 @keyframes nb-aura{0%{transform:translate3d(-6%,-4%,0) scale(.92);opacity:.65}50%{transform:translate3d(5%,3%,0) scale(1.06);opacity:1}100%{transform:translate3d(-2%,6%,0) scale(.98);opacity:.8}}
 /* arrivée des blocs : un ressort, une seule fois */
 html.rvp body.g-planche .rv{transition:opacity .5s ease-out,transform .9s var(--ressort)}
 body.g-planche .ph img{transition:transform .9s var(--ressort)}
 body.tokn .lis-nav a{transition:background .3s var(--ressort),color .2s}
-body.g-planche .nb-note{grid-column:1/-1;margin-top:8px;color:var(--texte-2);font-size:14px}
+body.g-planche .nb-note{grid-column:1/-1;margin-top:8px}
+html,body.tokn{overflow-x:clip}
+body.tokn .lis-progres{width:100%!important;transform:scaleX(0);transform-origin:left}
+body.g-planche .bl.bleu{grid-column:1/-1!important;max-width:760px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 70px rgba(255,255,255,.07)}
+body.g-planche .bl.bleu::before{inset:-16% -6%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 100%)}
+body.tokn .etiquette,body.g-planche section>.etiquette{font-size:14px;color:#d4d4d4}
+body.g-planche p.credits,body.tokn .credits,body.g-planche .nb-note,body.g-planche .fib th{font-size:16px;color:#cfcfcf}
+.g-planche .ph figcaption{font-size:16px}
+@media(max-width:700px){body.g-planche .xxl{font-size:clamp(44px,12vw,80px)}}
+
 @media(prefers-reduced-motion:reduce){body.g-planche .bl.bleu::before{animation:none;opacity:.8}
  html.rvp body.g-planche .rv,body.g-planche .ph img{transition:none}}
 </style>
@@ -291,7 +301,7 @@ const hero=m.querySelector('header');(hero||m.firstElementChild).insertAdjacentE
 const links=[...nav.children];const pb=document.querySelector('.lis-progres');
 let tops=[],H=1;function mesure(){tops=secs.map(s=>s.offsetTop);const h=document.documentElement;H=Math.max(1,h.scrollHeight-h.clientHeight)}
 function maj(){const y=window.scrollY+120;let k=0;tops.forEach((t,i)=>{if(t<=y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k));
-if(pb)pb.style.width=(100*window.scrollY/H)+'%'}
+if(pb)pb.style.transform='scaleX('+(window.scrollY/H)+')'}
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;maj()})},{passive:true});
 addEventListener('resize',()=>{mesure();maj()});addEventListener('load',()=>{mesure();maj()});mesure();maj();})();
 </script>

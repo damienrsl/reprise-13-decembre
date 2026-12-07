@@ -6,6 +6,14 @@ p = pathlib.Path(__file__).with_name("index.html")
 s = p.read_text()
 s = re.sub(r'<style id="noir-blanc">.*?</style>', "", s, flags=re.S)
 s = re.sub(r'<p class="nb-note">.*?</p>', "", s, flags=re.S)
+GRIS = {"#4f7dff":"#ededef","#2d5bdc":"#ededef","#86a2ff":"#ffffff","rgba(79,125,255,":"rgba(255,255,255,",
+        "rgba(40,95,255,.55)":"rgba(255,255,255,.07)","#0a2290":"#18181b","#040c3d":"#0a0a0b",
+        "#121316":"#0c0c0c","#16171b":"#121212","#1d1f24":"#171717","#25272d":"#202020","#3a3b41":"#3a3a3a",
+        "#c6c8ce":"#d4d4d4","#b0b2b9":"#bdbdbd","#6d7079":"#6e6e6e","#ededef":"#f2f2f2",
+        "rgba(18,19,22,":"rgba(12,12,12,","rgba(22,23,27,":"rgba(18,18,18,",
+        "#d4d5d9":"#d4d4d4","#b9bbc1":"#bbbbbb","#7d8088":"#7e7e7e","#9a9ca3":"#9c9c9c"}
+for a, b in GRIS.items(): s = s.replace(a, b)
+s = s.replace("pb.style.width=(100*window.scrollY/H)+'%'", "pb.style.transform='scaleX('+(window.scrollY/H)+')'")
 CSS = r"""<style id="noir-blanc">
 /* Noir et blanc (08/12). Seule couleur gardée : les photos produits, parce que la teinte du cuir ou du nubuck est l'information. */
 body.tokn{--accent:#ededef;--accent-plein:#ededef;--accent-texte:#fff;--accent-doux:rgba(255,255,255,.08);
@@ -17,16 +25,25 @@ body.tokn a:hover{text-decoration-color:#fff}
 body.tokn .orbes i{background:radial-gradient(circle closest-side,#000 0 14%,#0a0a0b 30%,#18181b 48%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.03) 75%,rgba(255,255,255,0) 86%)}
 /* l'élément clé (le bloc « tu choisis tes 7 ») : verre dépoli + aura blanche qui bouge derrière */
 body.g-planche .bl.bleu{position:relative;isolation:isolate;overflow:visible;background:rgba(255,255,255,.07);
- border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff}
+ border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
 body.g-planche .bl.bleu::before{content:"";position:absolute;inset:-28% -18%;z-index:-1;border-radius:50%;pointer-events:none;
  background:radial-gradient(closest-side,rgba(255,255,255,.30),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 100%);
- animation:nb-aura 9s ease-in-out infinite alternate;will-change:transform,opacity}
+ animation:nb-aura 9s ease-in-out infinite alternate}
 @keyframes nb-aura{0%{transform:translate3d(-6%,-4%,0) scale(.92);opacity:.65}50%{transform:translate3d(5%,3%,0) scale(1.06);opacity:1}100%{transform:translate3d(-2%,6%,0) scale(.98);opacity:.8}}
 /* arrivée des blocs : un ressort, une seule fois */
 html.rvp body.g-planche .rv{transition:opacity .5s ease-out,transform .9s var(--ressort)}
 body.g-planche .ph img{transition:transform .9s var(--ressort)}
 body.tokn .lis-nav a{transition:background .3s var(--ressort),color .2s}
-body.g-planche .nb-note{grid-column:1/-1;margin-top:8px;color:var(--texte-2);font-size:14px}
+body.g-planche .nb-note{grid-column:1/-1;margin-top:8px}
+html,body.tokn{overflow-x:clip}
+body.tokn .lis-progres{width:100%!important;transform:scaleX(0);transform-origin:left}
+body.g-planche .bl.bleu{grid-column:1/-1!important;max-width:760px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 70px rgba(255,255,255,.07)}
+body.g-planche .bl.bleu::before{inset:-16% -6%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 100%)}
+body.tokn .etiquette,body.g-planche section>.etiquette{font-size:14px;color:#d4d4d4}
+body.g-planche p.credits,body.tokn .credits,body.g-planche .nb-note,body.g-planche .fib th{font-size:16px;color:#cfcfcf}
+.g-planche .ph figcaption{font-size:16px}
+@media(max-width:700px){body.g-planche .xxl{font-size:clamp(44px,12vw,80px)}}
+
 @media(prefers-reduced-motion:reduce){body.g-planche .bl.bleu::before{animation:none;opacity:.8}
  html.rvp body.g-planche .rv,body.g-planche .ph img{transition:none}}
 </style>"""
