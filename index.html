@@ -234,6 +234,10 @@ body.g-planche .etiquette{font-size:14px}
 </style>
 
 
+
+
+
+
 <style id="noir-blanc">
 /* Noir et blanc (08/12). Seule couleur gardée : les photos produits, parce que la teinte du cuir ou du nubuck est l'information. */
 body.tokn{--accent:#ededef;--accent-plein:#ededef;--accent-texte:#fff;--accent-doux:rgba(255,255,255,.08);
@@ -264,12 +268,29 @@ body.g-planche p.credits,body.tokn .credits,body.g-planche .nb-note,body.g-planc
 .g-planche .ph figcaption{font-size:16px}
 body.tokn .etiquette,body.g-planche section>.etiquette{font-size:15px;color:#e5e5e5}
 body.tokn .pied{font-size:16px}
-body.g-planche p,body.g-planche td{overflow-wrap:anywhere}
+body.g-planche p{overflow-wrap:anywhere}body.g-planche td{overflow-wrap:break-word}body.g-planche td:first-child{overflow-wrap:anywhere}
 body.g-planche .bl.bleu{border-color:rgba(255,255,255,.4)}
 body.g-planche .bl.bleu::before{will-change:transform,opacity}
 body.tokn .lis-progres{will-change:transform}
 @media(max-width:700px){body.tokn .fond-bouton{display:none}
  body.g-planche .bl.bleu::before{inset:-24% -8%;background:radial-gradient(closest-side,rgba(255,255,255,.65),rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 100%)}}
+/* aura sœur, posée DERRIÈRE le verre : le flou du verre la dépolit vraiment */
+body.g-planche .bl.bleu::before{content:none}
+body.g-planche .nb-aura{grid-column:1/-1;height:0;position:relative;z-index:0;pointer-events:none}
+body.g-planche .nb-aura::before{content:"";position:absolute;top:-10px;left:-4%;width:min(800px,108%);height:230px;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(255,255,255,.42),rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 100%);
+ animation:nb-aura 9s ease-in-out infinite alternate;will-change:transform,opacity}
+body.g-planche .bl.bleu{z-index:1;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+body.g-planche .nb-note{grid-column:1/-1;max-width:760px;margin:2px 0 0;font-size:16px;color:#bdbdbd}
+/* « À savoir » : surfaces sombres, l'élément clé reste seul à briller */
+body.g-planche .bl.plein:not(.cover){background:#1a1a1a;border:1px solid rgba(255,255,255,.14)}
+body.g-planche .bl.plein:not(.cover) *{color:#e5e5e5!important}
+body.tokn .etiquette,body.g-planche section>.etiquette{font-size:16px;letter-spacing:.06em}
+body.g-planche .fib td:first-child{min-width:4.6em}
+body.tokn .lis-nav a{font-size:15px;transition:background .25s ease,color .2s}
+body.tokn .lis-progres{will-change:auto}
+@media(max-width:700px){body.g-planche .nb-aura::before{left:-8%;width:116%;height:260px;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 100%)}}
+@media(prefers-reduced-motion:reduce){body.g-planche .nb-aura::before{animation:none}}
 @media(max-width:700px){body.g-planche .xxl{font-size:clamp(44px,12vw,80px)}}
 
 @media(prefers-reduced-motion:reduce){body.g-planche .bl.bleu::before{animation:none;opacity:.8}
@@ -283,8 +304,8 @@ body.tokn .lis-progres{will-change:transform}
 <main>
 <style>@media(max-width:700px){body.g-planche .gros5{font-size:13vw!important;line-height:.95!important}}</style>
 <div class="pl">
-<div class="bl plein cover" style="grid-column:1/13"><span class="etiquette">Semaine de reprise · 13 → 20/12</span><h1 class="xxl">Dimanche 13/12 : un jour, sept courts</h1></div>
-<div class="bl bleu" style="grid-column:1/6;margin-top:6px"><p class="m">Tout est déjà prêt dans ta matière. Tu choisis tes 7 (ou moins), tu écris tes mots, tu tournes. Aucun texte écrit à ta place ici.</p></div>
+<div class="bl plein cover" style="grid-column:1/13"><span class="etiquette">Semaine de reprise · 13&nbsp;→&nbsp;20/12</span><h1 class="xxl">Dimanche 13/12 : un jour, sept courts</h1></div>
+<div class="nb-aura" aria-hidden="true"></div><div class="bl bleu" style="grid-column:1/6;margin-top:6px"><p class="m">Tout est déjà prêt dans ta matière. Tu choisis tes 7 (ou moins), tu écris tes mots, tu tournes. Aucun texte écrit à ta place ici.</p></div><p class="nb-note">Page en noir et blanc. Seule couleur : les photos des chaussures, parce que leur teinte est l’info.</p>
 <section><span class="etiquette" style="grid-column:1/-1">01 · La journée</span><p class="xl" style="grid-column:1/8;">Converse le matin, tes courts l'après-midi.</p><div class="marche bl surf" style="grid-column:7/12"><b>1</b><h3>9 h · tes mots</h3><p class="s">Tu écris les 7 courts choisis, au carnet. Une phrase de verdict par court.</p></div><div class="marche bl surf" style="grid-column:5/10"><b>2</b><h3>10 h · JD × Converse</h3><p class="s">Reel, carrousel de 10, 4 stories. Lumière du jour pour les photos. Produits attendus à Paris le 12/12.</p></div><div class="marche bl surf" style="grid-column:3/8"><b>3</b><h3>14 h · les 7 courts</h3><p class="s">Téléphone, pièce en main. 1 prise propre + 1 intro de rechange par court.</p></div><div class="marche bl surf" style="grid-column:1/6"><b>4</b><h3>18 h · rushs posés</h3><p class="s">Je coupe, sous-titre et te montre les aperçus. Rien ne part sans ton clic.</p></div><p class="m" style="grid-column:1/7;">Promesse : 1 court public par jour du 14 au 20/12. Si tu en tournes 4, c'est 4. Pas de rattrapage, pas de rafale.</p></section>
 <section><span class="etiquette" style="grid-column:1/-1">02 · Série 1 · Court 1</span><p class="xl" style="grid-column:1/8;">La Timberland 3-Eye</p><figure class="ph portrait" style="grid-column:8/13;grid-row:span 2;aspect-ratio:4/3;width:100%;min-width:0"><img src="img/bateau.jpg" alt="3-Eye Lug, 1978" loading="lazy"><figcaption>3-Eye Lug, 1978</figcaption></figure><p class="s" style="grid-column:1/5;"><b>Matière.</b> Chaussure bateau sur semelle de botte (1978), Paninari de Milan, 200 € chez Timberland France (relevé du 07/12)</p><p class="s" style="grid-column:5/8;"><b>Chemin.</b> <a href="https://damienrsl.github.io/timberland-meconnues/">timberland-meconnues</a></p><div class="bl plein" style="grid-column:7/12"><p class="s"><b>À savoir.</b> <b>Il faut le dire.</b> Preuve chez toi : Adidas Japan, « la paire que personne ne calcule », 23 892 vues à 24 h (14/11). Ton « il faut le dire » : 126 k (audit de septembre).</p></div><p class="s" style="grid-column:1/7;margin-top:12px"><b>À avoir en main.</b> une 3-Eye</p></section>
 <section><span class="etiquette" style="grid-column:1/-1">03 · Série 1 · Court 2</span><figure class="ph portrait" style="grid-column:1/6;grid-row:span 2;aspect-ratio:4/3;width:100%;min-width:0"><img src="img/hiker.jpg" alt="Euro Hiker, 1988" loading="lazy"><figcaption>Euro Hiker, 1988</figcaption></figure><p class="xl" style="grid-column:6/13;">L'Euro Hiker</p><p class="s" style="grid-column:6/9;"><b>Matière.</b> Pensée pour l'Europe, adoptée à New York ; 558 g contre 865 g pour la jaune ; relancée au Japon en 2023</p><p class="s" style="grid-column:9/13;"><b>Chemin.</b> <a href="https://damienrsl.github.io/timberland-meconnues/">timberland-meconnues</a></p><p class="s" style="grid-column:1/7;margin-top:12px"><b>À avoir en main.</b> une Euro Hiker</p></section>
@@ -296,7 +317,7 @@ body.tokn .lis-progres{will-change:transform}
 <section><span class="etiquette" style="grid-column:1/-1">09 · Ordre de sortie</span><p class="xl" style="grid-column:1/9;">Chaussures d'abord, avant le post Converse.</p><div class="bl surf" style="grid-column:1/8"><table class="fib"><tr><th>Jour</th><th>Court</th></tr><tr><td>Lun 14</td><td>3 · Mocassins en hiver</td></tr><tr><td>Mar 15</td><td>1 · Timberland 3-Eye</td></tr><tr><td>Mer 16</td><td>4 · Sneakers sous la pluie</td></tr><tr><td>Jeu 17</td><td>2 · Euro Hiker (talk Saucony le soir)</td></tr><tr><td>Ven 18</td><td>6 · La polaire</td></tr><tr><td>Sam 19</td><td>5 · Heattech</td></tr><tr><td>Dim 20</td><td>7 · Carhartt Detroit</td></tr></table></div><p class="m" style="grid-column:8/13;">Pourquoi : l'exclusivité Converse dure 14 jours après le post. PMG s'est dit « flexible » le 05/11, mais rien n'est écrit sur les autres chaussures. Les 4 courts chaussures passent donc avant.</p><p class="s" style="grid-column:1/6;margin-top:12px">Les prix datent du Black Friday (25-26/11) : je les relis depuis l'Europe la veille de chaque post.</p></section>
 <section><span class="etiquette" style="grid-column:1/-1">10 · Les collabs</span><p class="xl" style="grid-column:1/9;">Converse se tourne le même jour. Le reste, à vérifier.</p><p class="m" style="grid-column:1/6;">Le tableau vrai des collabs est un autre chantier (n° 3). Ici, seul Converse entre dans ta journée.</p><div class="bl surf" style="grid-column:6/13"><table class="fib"><tr><th>Collab</th><th>État</th></tr><tr><td>JD × Converse</td><td>Signée, 6 500 € HT. 3 livrables : reel, carrousel 10, stories 4. Rien tourné.</td></tr><tr><td>Uniqlo fil rouge</td><td>2 contenus de novembre en retard. À vérifier avant le 13/12.</td></tr><tr><td>JD × New Balance 1906A</td><td>En production, 2 livrables. À vérifier.</td></tr><tr><td>Footshop L'Équipe</td><td>Signée, fiche en double. À vérifier.</td></tr></table></div></section>
 <section><span class="etiquette" style="grid-column:1/-1">11 · Ce que j'ai rangé</span><p class="xl" style="grid-column:1/9;">« Maintenant » ne te propose plus le Black Friday.</p><div class="bl surf" style="grid-column:1/8"><table class="fib"><tr><th>Tâche</th><th>Avant</th><th>Maintenant</th></tr><tr><td>Court 1 BF : annoncer l'expérience</td><td>23/11 · urgent</td><td>plus tard</td></tr><tr><td>Court 2 BF : chiffre du mardi</td><td>24/11</td><td>plus tard</td></tr><tr><td>Court 3 BF : fausse promo</td><td>25/11</td><td>plus tard</td></tr><tr><td>Court 4 BF : panier témoin</td><td>26/11</td><td>plus tard</td></tr><tr><td>Valider la page BF brouillon</td><td>26/11</td><td>plus tard</td></tr><tr><td>Long BF avec Emilio</td><td>27/11</td><td>plus tard</td></tr><tr><td>Court bilan Cyber Monday</td><td>30/11</td><td>plus tard</td></tr><tr><td>Court 1 BF « demain matin »</td><td>sans date</td><td>plus tard</td></tr><tr><td>Podcast BF 7 min</td><td>sans date</td><td>plus tard</td></tr><tr><td>3 deals BF Footlocker/Citadium</td><td>sans date</td><td>plus tard</td></tr><tr><td>e-Arrival Card Corée</td><td>sans date</td><td>plus tard</td></tr><tr><td>Colis Japon CN138934504JP</td><td>sans date</td><td>15/12</td></tr></table></div><p class="m" style="grid-column:8/13;">Aucune n'est marquée faite. Pour en remettre une : bouton Annuler dans Tokn, ou dis-moi laquelle.</p></section>
-<div style="grid-column:1/-1"><p class="nb-note">Page en noir et blanc. Seule couleur : les photos des chaussures, parce que leur teinte est l’info.</p><p class="credits">Sources : RELANCE.md (23/11), FICHES-40-PIECES.md, RECHERCHE-2026-11-24.md, essais Instagram à 24 h, app Sélection. Photos : Timberland (3-Eye, Euro Hiker) ; flaque : crédits de <a href="https://damienrsl.github.io/sneakers-pluie-30/">sneakers-pluie-30</a>.</p></div></div>
+<div style="grid-column:1/-1"><p class="credits">Sources : RELANCE.md (23/11), FICHES-40-PIECES.md, RECHERCHE-2026-11-24.md, essais Instagram à 24 h, app Sélection. Photos : Timberland (3-Eye, Euro Hiker) ; flaque : crédits de <a href="https://damienrsl.github.io/sneakers-pluie-30/">sneakers-pluie-30</a>.</p></div></div>
 </main>
 <script>
 (function(){const m=document.querySelector('main');if(!m)return;const secs=[...m.querySelectorAll('section')].filter(s=>s.querySelector(':scope>.etiquette'));

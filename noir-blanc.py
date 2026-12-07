@@ -44,19 +44,40 @@ body.g-planche p.credits,body.tokn .credits,body.g-planche .nb-note,body.g-planc
 .g-planche .ph figcaption{font-size:16px}
 body.tokn .etiquette,body.g-planche section>.etiquette{font-size:15px;color:#e5e5e5}
 body.tokn .pied{font-size:16px}
-body.g-planche p,body.g-planche td{overflow-wrap:anywhere}
+body.g-planche p{overflow-wrap:anywhere}body.g-planche td{overflow-wrap:break-word}body.g-planche td:first-child{overflow-wrap:anywhere}
 body.g-planche .bl.bleu{border-color:rgba(255,255,255,.4)}
 body.g-planche .bl.bleu::before{will-change:transform,opacity}
 body.tokn .lis-progres{will-change:transform}
 @media(max-width:700px){body.tokn .fond-bouton{display:none}
  body.g-planche .bl.bleu::before{inset:-24% -8%;background:radial-gradient(closest-side,rgba(255,255,255,.65),rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 100%)}}
+/* aura sœur, posée DERRIÈRE le verre : le flou du verre la dépolit vraiment */
+body.g-planche .bl.bleu::before{content:none}
+body.g-planche .nb-aura{grid-column:1/-1;height:0;position:relative;z-index:0;pointer-events:none}
+body.g-planche .nb-aura::before{content:"";position:absolute;top:-10px;left:-4%;width:min(800px,108%);height:230px;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(255,255,255,.42),rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 100%);
+ animation:nb-aura 9s ease-in-out infinite alternate;will-change:transform,opacity}
+body.g-planche .bl.bleu{z-index:1;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+body.g-planche .nb-note{grid-column:1/-1;max-width:760px;margin:2px 0 0;font-size:16px;color:#bdbdbd}
+/* « À savoir » : surfaces sombres, l'élément clé reste seul à briller */
+body.g-planche .bl.plein:not(.cover){background:#1a1a1a;border:1px solid rgba(255,255,255,.14)}
+body.g-planche .bl.plein:not(.cover) *{color:#e5e5e5!important}
+body.tokn .etiquette,body.g-planche section>.etiquette{font-size:16px;letter-spacing:.06em}
+body.g-planche .fib td:first-child{min-width:4.6em}
+body.tokn .lis-nav a{font-size:15px;transition:background .25s ease,color .2s}
+body.tokn .lis-progres{will-change:auto}
+@media(max-width:700px){body.g-planche .nb-aura::before{left:-8%;width:116%;height:260px;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 100%)}}
+@media(prefers-reduced-motion:reduce){body.g-planche .nb-aura::before{animation:none}}
 @media(max-width:700px){body.g-planche .xxl{font-size:clamp(44px,12vw,80px)}}
 
 @media(prefers-reduced-motion:reduce){body.g-planche .bl.bleu::before{animation:none;opacity:.8}
  html.rvp body.g-planche .rv,body.g-planche .ph img{transition:none}}
 </style>"""
 s = s.replace("</head>", CSS + "\n</head>", 1)
+s = s.replace('13 → 20/12', '13&nbsp;→&nbsp;20/12')
+s = re.sub(r'<div class="nb-aura"[^>]*></div>', "", s)
+s = s.replace('<div class="bl bleu"', '<div class="nb-aura" aria-hidden="true"></div><div class="bl bleu"', 1)
 note = '<p class="nb-note">Page en noir et blanc. Seule couleur : les photos des chaussures, parce que leur teinte est l’info.</p>'
-s = s.replace('<p class="credits">', note + '<p class="credits">', 1)
+i = s.find('<div class="bl bleu"'); j = s.find('</div>', i) + 6
+s = s[:j] + note + s[j:]
 p.write_text(s)
 print("ok", s.count('id="noir-blanc"'), s.count("nb-note"))
