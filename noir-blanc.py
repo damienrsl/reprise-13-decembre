@@ -15,7 +15,7 @@ GRIS = {"#4f7dff":"#ededef","#2d5bdc":"#ededef","#86a2ff":"#ffffff","rgba(79,125
 for a, b in GRIS.items(): s = s.replace(a, b)
 s = s.replace("pb.style.width=(100*window.scrollY/H)+'%'", "pb.style.transform='scaleX('+(window.scrollY/H)+')'")
 CSS = r"""<style id="noir-blanc">
-/* Noir et blanc (08/12). Seule couleur gardée : les photos produits, parce que la teinte du cuir ou du nubuck est l'information. */
+/* Noir et blanc (08/12). Aucune couleur : photos comprises. */
 body.tokn{--accent:#ededef;--accent-plein:#ededef;--accent-texte:#fff;--accent-doux:rgba(255,255,255,.08);
  --ressort:cubic-bezier(.2,1.3,.3,1);--ressort-l:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 20.6%,1.043 24.5%,1.035 31%,1.007 42.1%,.998 53.3%,1);}
 @supports (transition-timing-function:linear(0,1)){body.tokn{--ressort:var(--ressort-l)}}
@@ -123,14 +123,28 @@ body.g-planche p.credits{font-size:16px}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  body.g-planche .ph img{animation:nb-parallaxe linear both;animation-timeline:view();animation-range:cover}
  @keyframes nb-parallaxe{from{transform:translateY(-12px) scale(1.06)}to{transform:translateY(12px) scale(1.06)}}}}
+/* passe 8 (08/12, juges v11) : un seul élément brille, étiquettes plus claires, fiches sans photo en une colonne sur Mac */
+body.g-planche .bl.plein:not(.cover){background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-color:rgba(255,255,255,.16);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.g-planche section:has(>.xl) p.s>b:first-child{font-size:13px;letter-spacing:.06em;color:#c4c4c4}
+body.g-planche .ph figcaption{text-shadow:0 1px 10px rgba(0,0,0,.85)}
+@media(min-width:901px){body.g-planche section:has(>.xl):not(:has(>figure))>:not(.etiquette){grid-column:1/9!important;margin-top:0!important}}
+/* passe 9 (08/12, juges v12) : zéro couleur, une seule surface de carte, arrivées courtes, pas de barre de progression */
+body.g-planche .ph img{filter:grayscale(1) contrast(1.05)}
+body.tokn .lis-progres{display:none}
+body.g-planche .bl.plein:not(.cover){background:#171717;border-color:rgba(255,255,255,.12)}
+html.rvp body.g-planche .rv{transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .55s var(--ressort)}
+body.g-planche section:has(>.xl) p.s>b:first-child,body.tokn table.fib th{font-size:14px}
+@media(max-width:700px){body.tokn table.fib td[data-l]:not(:first-child)::before{font-size:14px!important}}
+body.g-planche p a,body.g-planche p code{overflow-wrap:anywhere}
+body.g-planche p.credits{margin-top:20px;margin-bottom:0}
+body.tokn main{padding-bottom:40px}
 </style>"""
 s = s.replace("</head>", CSS + "\n</head>", 1)
 s = s.replace('13 → 20/12', '13&nbsp;→&nbsp;20/12')
 s = re.sub(r'<div class="nb-aura"[^>]*></div>', "", s)
 s = s.replace('<div class="bl bleu"', '<div class="nb-aura" aria-hidden="true"></div><div class="bl bleu"', 1)
 note = '<p class="nb-note">Page en noir et blanc. Seule couleur : les photos des Timberland, parce que la teinte du cuir est l’info.</p>'
-j = s.find('<p class="credits"')
-s = s[:j] + note + s[j:]
+pass  # passe 9 : plus aucune couleur, donc plus de note à afficher
 s = re.sub(r'<script id="nb-js">.*?</script>', "", s, flags=re.S)
 JS = """<script id="nb-js">document.querySelectorAll('table.fib').forEach(function(t){var h=[].map.call(t.querySelectorAll('tr:first-child th'),function(x){return x.textContent.trim()});t.querySelectorAll('tr').forEach(function(r){[].forEach.call(r.querySelectorAll('td'),function(d,i){if(h[i])d.setAttribute('data-l',h[i])})})});</script>"""
 s = s.replace("\\n</body>", "</body>").replace("\n\\n\n", "\n")
@@ -138,5 +152,8 @@ s = s.replace("</body>", JS + "\n</body>", 1)
 # guillemets collés par espace insécable, dans le corps seulement (hors style/script)
 _parts = re.split(r'(<script.*?</script>|<style.*?</style>)', s, flags=re.S)
 s = "".join(x if x.startswith(("<script","<style")) else x.replace("« ","« ").replace(" »"," »") for x in _parts)
+# passe 8 : commentaires CSS hérités (« bleu ») retirés, points finaux des étiquettes retirés
+s = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + (m.group(2) if 'id="noir-blanc"' in m.group(1) else re.sub(r'/\*.*?\*/', '', m.group(2), flags=re.S)) + m.group(3), s, flags=re.S)
+for _l in ("Matière", "Chemin", "À avoir en main", "À savoir"): s = s.replace("<b>%s.</b>" % _l, "<b>%s</b>" % _l)
 p.write_text(s)
 print("ok", s.count('id="noir-blanc"'), s.count("nb-note"))
