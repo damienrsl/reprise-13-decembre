@@ -138,6 +138,8 @@ body.g-planche section:has(>.xl) p.s>b:first-child,body.tokn table.fib th{font-s
 body.g-planche p a,body.g-planche p code{overflow-wrap:anywhere}
 body.g-planche p.credits{margin-top:20px;margin-bottom:0}
 body.tokn main{padding-bottom:40px}
+body.g-planche .nb-note{grid-column:1/-1;max-width:760px;margin:4px 0 0;font-size:16px;color:#cfcfcf}
+@media(max-width:700px){body.g-planche .bl.bleu{-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}}
 /* finitions (v15) : l'aura ne tourne que quand elle est à l'écran, aucune étiquette sous 14 px */
 body.g-planche .nb-aura::before{will-change:auto}
 body.g-planche .nb-aura.repos::before{animation-play-state:paused}
@@ -151,8 +153,10 @@ s = s.replace("</head>", CSS + "\n</head>", 1)
 s = s.replace('13 → 20/12', '13&nbsp;→&nbsp;20/12')
 s = re.sub(r'<div class="nb-aura"[^>]*></div>', "", s)
 s = s.replace('<div class="bl bleu"', '<div class="nb-aura" aria-hidden="true"></div><div class="bl bleu"', 1)
-note = '<p class="nb-note">Page en noir et blanc. Seule couleur : les photos des Timberland, parce que la teinte du cuir est l’info.</p>'
+note = '<p class="nb-note">Page en noir et blanc, sans aucune couleur, par choix : l’important se lit au verre et à la lumière.</p>'
 pass  # passe 9 : plus aucune couleur, donc plus de note à afficher
+i = s.find('<div class="bl bleu"'); j = s.find('</div>', i) + 6
+s = s[:j] + note + s[j:]
 s = re.sub(r'<script id="nb-js">.*?</script>', "", s, flags=re.S)
 JS = """<script id="nb-js">document.querySelectorAll('table.fib').forEach(function(t){var h=[].map.call(t.querySelectorAll('tr:first-child th'),function(x){return x.textContent.trim()});t.querySelectorAll('tr').forEach(function(r){[].forEach.call(r.querySelectorAll('td'),function(d,i){if(h[i])d.setAttribute('data-l',h[i])})})});</script>"""
 s = s.replace("\\n</body>", "</body>").replace("\n\\n\n", "\n")
