@@ -27,9 +27,6 @@ body.tokn .orbes i{background:radial-gradient(circle closest-side,#000 0 14%,#0a
 /* l'élément clé (le bloc « tu choisis tes 7 ») : verre dépoli + aura blanche qui bouge derrière */
 body.g-planche .bl.bleu{position:relative;isolation:isolate;overflow:visible;background:rgba(255,255,255,.07);
  border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
-body.g-planche .bl.bleu::before{content:"";position:absolute;inset:-28% -18%;z-index:-1;border-radius:50%;pointer-events:none;
- background:radial-gradient(closest-side,rgba(255,255,255,.30),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 100%);
- animation:nb-aura 9s ease-in-out infinite alternate}
 @keyframes nb-aura{0%{transform:translate3d(-6%,-4%,0) scale(.92);opacity:.65}50%{transform:translate3d(5%,3%,0) scale(1.06);opacity:1}100%{transform:translate3d(-2%,6%,0) scale(.98);opacity:.8}}
 /* arrivée des blocs : un ressort, une seule fois */
 html.rvp body.g-planche .rv{transition:opacity .5s ease-out,transform .9s var(--ressort)}
@@ -39,17 +36,15 @@ body.g-planche .nb-note{grid-column:1/-1;margin-top:8px}
 html,body.tokn{overflow-x:clip}
 body.tokn .lis-progres{width:100%!important;transform:scaleX(0);transform-origin:left}
 body.g-planche .bl.bleu{grid-column:1/-1!important;max-width:760px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 70px rgba(255,255,255,.07)}
-body.g-planche .bl.bleu::before{inset:-16% -6%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 100%)}
 body.g-planche p.credits,body.tokn .credits,body.g-planche .nb-note,body.g-planche .fib th{font-size:16px;color:#cfcfcf}
 .g-planche .ph figcaption{font-size:16px}
 body.tokn .etiquette,body.g-planche section>.etiquette{font-size:15px;color:#e5e5e5}
 body.tokn .pied{font-size:16px}
 body.g-planche p{overflow-wrap:anywhere}body.g-planche td{overflow-wrap:break-word}body.g-planche td:first-child{overflow-wrap:anywhere}
 body.g-planche .bl.bleu{border-color:rgba(255,255,255,.4)}
-body.g-planche .bl.bleu::before{will-change:transform,opacity}
 body.tokn .lis-progres{will-change:transform}
 @media(max-width:700px){body.tokn .fond-bouton{display:none}
- body.g-planche .bl.bleu::before{inset:-24% -8%;background:radial-gradient(closest-side,rgba(255,255,255,.65),rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 100%)}}
+}
 /* aura sœur, posée DERRIÈRE le verre : le flou du verre la dépolit vraiment */
 body.g-planche .bl.bleu::before{content:none}
 body.g-planche .nb-aura{grid-column:1/-1;height:0;position:relative;z-index:0;pointer-events:none}
@@ -69,15 +64,79 @@ body.tokn .lis-progres{will-change:auto}
 @media(prefers-reduced-motion:reduce){body.g-planche .nb-aura::before{animation:none}}
 @media(max-width:700px){body.g-planche .xxl{font-size:clamp(44px,12vw,80px)}}
 
-@media(prefers-reduced-motion:reduce){body.g-planche .bl.bleu::before{animation:none;opacity:.8}
+@media(prefers-reduced-motion:reduce){
  html.rvp body.g-planche .rv,body.g-planche .ph img{transition:none}}
+/* passe 5 (08/12, juges v4) : tableaux en vrai tableau, gris plus lisibles, page centrée sur Mac, transitions en ressort */
+body.tokn{--texte-2:#e0e0e0;--texte-3:#c4c4c4}
+body.g-planche .pl{max-width:1180px;margin-inline:auto}
+body.tokn table.fib{display:table;width:100%;flex:none;background:none;border:0;border-radius:0}
+body.tokn table.fib th{font:600 13px var(--police-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--texte-3)}
+body.g-planche td,body.g-planche td:first-child{overflow-wrap:normal;word-break:normal;hyphens:manual}
+body.g-planche p.s,body.g-planche p.m{color:var(--texte-2)}
+body.g-planche .nb-note{color:#cfcfcf}
+@media(max-width:700px){
+ body.tokn table.fib,body.tokn table.fib tbody,body.tokn table.fib tr,body.tokn table.fib td{display:block;width:auto}
+ body.tokn table.fib tr:first-child{display:none}
+ body.tokn table.fib tr{padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.12)}
+ body.tokn table.fib tr:last-child{border-bottom:0}
+ body.tokn table.fib td,body.g-planche .bl.surf table.fib td{padding:2px 0;border:0;font-size:17px;line-height:1.45}
+ body.tokn table.fib td:first-child{font-size:18px;margin-bottom:4px}
+ body.tokn table.fib td[data-l]:not(:first-child)::before{content:attr(data-l) " · ";font:600 12px var(--police-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--texte-3)}
+ body.g-planche td{overflow-wrap:anywhere}
+}
+body.tokn .fond-bouton{display:none!important}
+html.rvp body.g-planche .rv{transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .9s var(--ressort)}
+body.tokn .lis-nav a{transition:background .35s var(--ressort),color .2s,transform .45s var(--ressort)}
+body.tokn .lis-nav a:active{transform:scale(.95)}
+body.g-planche .bl.bleu{transition:transform .6s var(--ressort)}
+@media(hover:hover){body.g-planche .bl.bleu:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){body.tokn .lis-nav a,body.g-planche .bl.bleu{transition:none}body.tokn .lis-nav a:active,body.g-planche .bl.bleu:hover{transform:none}}
+/* passe 6 (08/12, juges v6) : un seul point lumineux (le bloc clé), fiches Mac en 2 colonnes, étiquettes lisibles */
+body.tokn .orbes{display:none}
+body.g-planche .bl.plein.cover{background:transparent;border:0;box-shadow:none;padding-left:0;padding-right:0}
+body.g-planche .bl.plein.cover .xxl,body.g-planche .bl.plein.cover h1{color:#fff!important}
+body.g-planche .bl.plein.cover .etiquette{color:#c4c4c4!important}
+body.g-planche .bl.bleu{border-color:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 60px rgba(255,255,255,.10)}
+body.g-planche .nb-note{max-width:none;margin:28px 0 0;font-size:15px}
+body.tokn table.fib th{font-size:14px}
+@media(max-width:700px){body.tokn table.fib td[data-l]:not(:first-child)::before{font-size:13px}}
+@media(min-width:901px){
+ body.g-planche section:has(>figure.ph){display:grid;grid-column:1/-1;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(10px,1.4vw,22px);row-gap:14px;align-items:start;grid-template-rows:auto repeat(6,auto) 1fr;margin:clamp(20px,3vw,40px) 0}
+ body.g-planche section:has(>figure.ph)>figure.ph{grid-row:2/-1!important}
+ body.g-planche section:has(>figure.ph+p.xl)>:not(figure):not(.etiquette){grid-column:6/13!important;margin-top:0!important}
+ body.g-planche section:has(>p.xl+figure.ph)>:not(figure):not(.etiquette){grid-column:1/8!important;margin-top:0!important}
+ body.g-planche section:has(>figure.ph)>.xl{margin-bottom:4px}
+}
+/* passe 7 (08/12, juges v10) : hiérarchie des lignes d'un court, verre léger sur « À savoir », flaque en gris, étiquettes ≥ 13 px */
+body.g-planche .ph img[src*="flaque"]{filter:grayscale(1) contrast(1.05)}
+body.g-planche section:has(>.xl) p.s>b:first-child{display:block;margin-bottom:3px;font:600 13px var(--police-mono);letter-spacing:.08em;text-transform:uppercase;color:#a8a8a8}
+body.g-planche section:has(>.xl)>p.s:last-child{color:#fff;font-size:18px;font-weight:600}
+body.g-planche .bl.plein:not(.cover){background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border-color:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.g-planche .fib dt,body.tokn .modele small{font-size:13px}
+body.tokn .num{font-size:14px}
+body.tokn table.fib td[data-l]:not(:first-child)::before{font-size:13px!important}
+body.g-planche .nb-note{font-size:16px;color:#e5e5e5}
+body.g-planche p.credits{font-size:16px}
+@media(max-width:700px){body.g-planche .nb-aura::before{background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 100%)}
+ body.g-planche .bl.bleu{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+@keyframes nb-aura{0%{transform:translate3d(-9%,-5%,0) scale(.9);opacity:.6}45%{transform:translate3d(8%,4%,0) scale(1.08);opacity:1}100%{transform:translate3d(-3%,8%,0) scale(.97);opacity:.78}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ body.g-planche .ph img{animation:nb-parallaxe linear both;animation-timeline:view();animation-range:cover}
+ @keyframes nb-parallaxe{from{transform:translateY(-12px) scale(1.06)}to{transform:translateY(12px) scale(1.06)}}}}
 </style>"""
 s = s.replace("</head>", CSS + "\n</head>", 1)
 s = s.replace('13 → 20/12', '13&nbsp;→&nbsp;20/12')
 s = re.sub(r'<div class="nb-aura"[^>]*></div>', "", s)
 s = s.replace('<div class="bl bleu"', '<div class="nb-aura" aria-hidden="true"></div><div class="bl bleu"', 1)
-note = '<p class="nb-note">Page en noir et blanc. Seule couleur : les photos des chaussures, parce que leur teinte est l’info.</p>'
-i = s.find('<div class="bl bleu"'); j = s.find('</div>', i) + 6
+note = '<p class="nb-note">Page en noir et blanc. Seule couleur : les photos des Timberland, parce que la teinte du cuir est l’info.</p>'
+j = s.find('<p class="credits"')
 s = s[:j] + note + s[j:]
+s = re.sub(r'<script id="nb-js">.*?</script>', "", s, flags=re.S)
+JS = """<script id="nb-js">document.querySelectorAll('table.fib').forEach(function(t){var h=[].map.call(t.querySelectorAll('tr:first-child th'),function(x){return x.textContent.trim()});t.querySelectorAll('tr').forEach(function(r){[].forEach.call(r.querySelectorAll('td'),function(d,i){if(h[i])d.setAttribute('data-l',h[i])})})});</script>"""
+s = s.replace("\\n</body>", "</body>").replace("\n\\n\n", "\n")
+s = s.replace("</body>", JS + "\n</body>", 1)
+# guillemets collés par espace insécable, dans le corps seulement (hors style/script)
+_parts = re.split(r'(<script.*?</script>|<style.*?</style>)', s, flags=re.S)
+s = "".join(x if x.startswith(("<script","<style")) else x.replace("« ","« ").replace(" »"," »") for x in _parts)
 p.write_text(s)
 print("ok", s.count('id="noir-blanc"'), s.count("nb-note"))
