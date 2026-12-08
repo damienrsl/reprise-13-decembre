@@ -244,6 +244,7 @@ body.g-planche .etiquette{font-size:14px}
 
 
 
+
 <style id="noir-blanc">
 /* Noir et blanc (08/12). Aucune couleur : photos comprises. */
 body.tokn{--accent:#ededef;--accent-plein:#ededef;--accent-texte:#fff;--accent-doux:rgba(255,255,255,.08);
@@ -368,6 +369,14 @@ body.g-planche section:has(>.xl) p.s>b:first-child,body.tokn table.fib th{font-s
 body.g-planche p a,body.g-planche p code{overflow-wrap:anywhere}
 body.g-planche p.credits{margin-top:20px;margin-bottom:0}
 body.tokn main{padding-bottom:40px}
+/* finitions (v15) : l'aura ne tourne que quand elle est à l'écran, aucune étiquette sous 14 px */
+body.g-planche .nb-aura::before{will-change:auto}
+body.g-planche .nb-aura.repos::before{animation-play-state:paused}
+body.tokn .lis-progres{will-change:auto}
+body.tokn .etiquette,body.g-planche .fib th,body.g-planche p.s>b,body.g-planche [data-l]::before{font-size:14px!important}
+body.tokn .lis-nav a{font-size:16px}
+@media(prefers-reduced-motion:reduce){body.g-planche .nb-aura::before{animation:none!important;opacity:1;transform:none}
+ body.tokn .lis-progres,body.g-planche .ph img{transition:none!important}}
 </style>
 </head>
 <body class="tokn g-planche">
@@ -435,5 +444,6 @@ els.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=((i%4)*7
 
 
 
+
 <script id="nb-js">document.querySelectorAll('table.fib').forEach(function(t){var h=[].map.call(t.querySelectorAll('tr:first-child th'),function(x){return x.textContent.trim()});t.querySelectorAll('tr').forEach(function(r){[].forEach.call(r.querySelectorAll('td'),function(d,i){if(h[i])d.setAttribute('data-l',h[i])})})});</script>
-</body></html>
+<script id="nb-aura-js">(function(){var a=document.querySelector(".nb-aura");if(!a||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){a.classList.toggle("repos",!e[0].isIntersecting)},{rootMargin:"120px"}).observe(a.nextElementSibling||a)})();</script></body></html>
